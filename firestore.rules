@@ -1,0 +1,34 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Default Deny All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 1. Users collection: Only read/write their own document
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // 2. Active Raid: Anyone logged in can read. NO ONE can write from client.
+    // (Your Python backend using Admin SDK will bypass these rules to update stats)
+    match /active_raid/{document=**} {
+      allow read: if request.auth != null;
+      allow write: if false; 
+    }
+
+    // 3. Study Logs: Users can only log their own damage, up to 16 hours strictly enforced.
+    // Assuming structure has fields: userId (string) and durationHours (number)
+    match /study_logs/{logId} {
+      allow read: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow create: if request.auth != null 
+                    && request.resource.data.userId == request.auth.uid
+                    && request.resource.data.durationHours is number
+                    && request.resource.data.durationHours <= 16;
+      allow update, delete: if false; // Once logged, it cannot be tampered with
+    }
+  }
+}

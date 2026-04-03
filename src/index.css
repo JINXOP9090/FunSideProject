@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-glow-green {
+    text-shadow: 0 0 5px theme('colors.neon.green'), 0 0 10px theme('colors.neon.green');
+  }
+  .text-glow-blue {
+    text-shadow: 0 0 5px theme('colors.neon.blue'), 0 0 10px theme('colors.neon.blue');
+  }
+  .text-glow-yellow {
+    text-shadow: 0 0 5px theme('colors.neon.yellow'), 0 0 10px theme('colors.neon.yellow');
+  }
+  .text-glow-crimson {
+    text-shadow: 0 0 5px theme('colors.neon.crimson'), 0 0 10px theme('colors.neon.crimson');
+  }
+  
+  /* Glassmorphism */
+  .glass {
+    background: rgba(10, 10, 10, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 255, 65, 0.15);
+  }
+}
+
+/* Base styles and variables */
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-height: 100vh;
+  background-color: #040404;
+}
+
+#root {
+  width: 100%;
+}
+
+/* Custom Scrollbar for terminal vibe */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #00ff41;
+  opacity: 0.5;
+}
+
+/* CRT Scanline Overlay */
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.25) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.vignette::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  box-shadow: 0 0 200px rgba(0,0,0,0.85) inset;
+  pointer-events: none;
+  z-index: 40;
+}
